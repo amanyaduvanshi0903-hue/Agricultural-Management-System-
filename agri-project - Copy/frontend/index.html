@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSmart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-content">
+      <p class="eyebrow">AgriSmart</p>
+      <h1>Farm Management Made Simple</h1>
+      <p class="hero-copy">Track farmers, crops, market prices, and alerts in one farmer-friendly dashboard.</p>
+    </div>
+    <div class="hero-badge">Grow with confidence</div>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="card auth-card">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Secure Access</p>
+          <h2>Login or Create Account</h2>
+        </div>
+      </div>
+      <div class="auth-grid">
+        <div class="panel-card">
+          <h3>Login</h3>
+          <p class="panel-copy">Farmers and admins can sign in to manage the supply chain.</p>
+          <input id="loginPhone" placeholder="Phone Number" />
+          <input id="loginPassword" type="password" placeholder="Password" />
+          <button class="primary-button" onclick="login()">Login</button>
+        </div>
+        <div class="panel-card panel-alt">
+          <h3>Signup</h3>
+          <p class="panel-copy">New users can join as Farmer or Admin and start tracking crops.</p>
+          <input id="signupName" placeholder="Full Name" />
+          <input id="signupPhone" placeholder="Phone Number" />
+          <input id="signupPassword" type="password" placeholder="Password" />
+          <select id="signupRole">
+            <option value="Farmer">Farmer</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <button class="primary-button" onclick="signUp()">Signup</button>
+        </div>
+      </div>
+      <div id="authMessage" class="message"></div>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="top-bar card">
+        <div>
+          <p class="eyebrow">Welcome Back</p>
+          <h2>Hi, <span id="userName">Farmer</span></h2>
+          <p class="subtitle">Role: <span id="userRole"></span></p>
+        </div>
+        <button class="secondary-button" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card green-card">
+          <span class="stat-icon">🌾</span>
+          <div>
+            <p>Total Farmers</p>
+            <h2 id="totalFarmers">0</h2>
+          </div>
+        </div>
+        <div class="stat-card brown-card">
+          <span class="stat-icon">🌱</span>
+          <div>
+            <p>Total Crops</p>
+            <h2 id="totalCrops">0</h2>
+          </div>
+        </div>
+        <div class="stat-card yellow-card">
+          <span class="stat-icon">🚚</span>
+          <div>
+            <p>Active Deliveries</p>
+            <h2 id="activeDeliveries">0</h2>
+          </div>
+        </div>
+        <div class="stat-card blue-card">
+          <span class="stat-icon">📈</span>
+          <div>
+            <p>Price Alerts</p>
+            <h2 id="priceAlerts">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="card mini-panel">
+          <h3>Crop Tracking</h3>
+          <div class="form-grid">
+            <input id="cropName" placeholder="Crop Name" />
+            <input id="cropQuantity" placeholder="Quantity (kg)" type="number" />
+            <input id="cropSowDate" type="date" />
+            <input id="cropHarvestDate" type="date" />
+            <button class="primary-button" onclick="addCrop()">Add Crop</button>
+          </div>
+          <div id="cropMessage" class="message"></div>
+        </div>
+
+        <div class="card mini-panel">
+          <h3>Market Watch</h3>
+          <p class="panel-copy">Latest mandi rates help you choose the best market.</p>
+          <table class="price-table">
+            <thead>
+              <tr><th>Market</th><th>Crop</th><th>Price</th></tr>
+            </thead>
+            <tbody id="marketTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Field Insights</p>
+            <h3>Production Trend</h3>
+          </div>
+        </div>
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <h3>Farmer Network</h3>
+          <div id="farmerList" class="list-panel"></div>
+        </div>
+        <div class="card">
+          <h3>Alerts & Updates</h3>
+          <ul id="alertList" class="alert-list"></ul>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="card admin-panel hidden">
+        <h3>Admin Panel</h3>
+        <div class="form-grid">
+          <input id="farmName" placeholder="Name" />
+          <input id="farmPhone" placeholder="Phone" />
+          <input id="farmLocation" placeholder="Location" />
+          <input id="farmLandSize" placeholder="Land Size (acres)" type="number" />
+          <button class="secondary-button" onclick="addFarmer()">Add Farmer</button>
+        </div>
+        <div id="farmerMessage" class="message"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
